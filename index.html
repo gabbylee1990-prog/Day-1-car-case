@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Dashboard — Troubleshooter: Morgan Motor Company (1990)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E6E4DC;
+    --panel:#FCFBF7;
+    --ink:#1A1F18;
+    --ink-soft:#4C544A;
+    --ink-faint:#7C837A;
+    --brg:#14402C;        /* British racing green — structure */
+    --oxblood:#7E2B24;    /* tension, critique, failure */
+    --brass:#A8813F;      /* evidence, annotation */
+    --rule:#C6C3B8;
+    --rule-fine:#D8D5CB;
+    --shadow:0 1px 0 rgba(26,31,24,.06), 0 12px 28px -20px rgba(26,31,24,.5);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    font-size:15.5px; line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1220px;margin:0 auto;padding:0 28px 96px}
+
+  /* ---------- spec plate header ---------- */
+  header.plate{
+    border-bottom:1.5px solid var(--ink);
+    padding:44px 0 0;
+    margin-bottom:36px;
+  }
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--ink-faint);
+  }
+  h1{
+    font-family:"Instrument Serif",Georgia,serif; font-weight:400;
+    font-size:clamp(38px,6.2vw,74px); line-height:.98; letter-spacing:-.015em;
+    margin:14px 0 6px; max-width:16ch;
+  }
+  h1 em{font-style:italic; color:var(--brg)}
+  .standfirst{
+    max-width:62ch; color:var(--ink-soft); font-size:17px; margin:0 0 30px;
+  }
+  .specgrid{
+    display:grid; grid-template-columns:repeat(5,1fr);
+    border-top:1px solid var(--rule); margin-bottom:0;
+  }
+  .spec{padding:14px 18px 18px 0; border-right:1px solid var(--rule-fine)}
+  .spec:last-child{border-right:none}
+  .spec dt{
+    font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.13em;
+    text-transform:uppercase; color:var(--ink-faint); margin-bottom:5px;
+  }
+  .spec dd{margin:0; font-size:14.5px; font-weight:500; line-height:1.35}
+
+  /* ---------- layout ---------- */
+  .cols{display:grid; grid-template-columns:212px 1fr; gap:56px; align-items:start}
+  nav.rail{position:sticky; top:28px; padding-top:8px}
+  nav.rail ol{list-style:none; margin:0; padding:0; counter-reset:seg}
+  nav.rail li{counter-increment:seg; border-top:1px solid var(--rule-fine)}
+  nav.rail li:first-child{border-top:1px solid var(--ink)}
+  nav.rail a{
+    display:grid; grid-template-columns:26px 1fr; gap:8px; align-items:baseline;
+    padding:11px 0; text-decoration:none; color:var(--ink-soft); font-size:13.5px; line-height:1.3;
+    transition:color .18s;
+  }
+  nav.rail a::before{
+    content:"0" counter(seg);
+    font-family:"IBM Plex Mono",monospace; font-size:10.5px; color:var(--brass); letter-spacing:.05em;
+  }
+  nav.rail a:hover,nav.rail a:focus-visible{color:var(--brg)}
+  .rail-note{
+    margin-top:22px; padding-top:14px; border-top:1px solid var(--rule-fine);
+    font-size:12px; color:var(--ink-faint); line-height:1.5;
+  }
+
+  /* ---------- segments ---------- */
+  section.seg{margin-bottom:52px; scroll-margin-top:24px}
+  .seghead{display:flex; align-items:baseline; gap:14px; border-bottom:1.5px solid var(--ink); padding-bottom:9px; margin-bottom:22px}
+  .segnum{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--brass); letter-spacing:.1em}
+  h2{
+    font-family:"Instrument Serif",Georgia,serif; font-weight:400; font-size:31px;
+    letter-spacing:-.01em; margin:0; line-height:1.1;
+  }
+  h3{
+    font-family:"IBM Plex Sans",sans-serif; font-size:12px; font-weight:600;
+    letter-spacing:.11em; text-transform:uppercase; color:var(--brg);
+    margin:26px 0 10px;
+  }
+  p{margin:0 0 14px; max-width:74ch}
+  ul{margin:0 0 14px; padding-left:0; list-style:none; max-width:74ch}
+  ul li{position:relative; padding-left:20px; margin-bottom:9px}
+  ul li::before{
+    content:""; position:absolute; left:2px; top:.72em; width:7px; height:1.5px; background:var(--brass);
+  }
+  strong{font-weight:600}
+
+  /* verdict — the one-line thesis */
+  .verdict{
+    background:var(--brg); color:#EFEEE6; padding:26px 30px; margin-bottom:38px;
+    box-shadow:var(--shadow);
+  }
+  .verdict .eyebrow{color:rgba(239,238,230,.6)}
+  .verdict p{
+    font-family:"Instrument Serif",Georgia,serif; font-size:clamp(20px,2.6vw,29px);
+    line-height:1.26; margin:10px 0 0; max-width:52ch; font-style:italic;
+  }
+
+  /* panels */
+  .panel{background:var(--panel); padding:22px 26px; box-shadow:var(--shadow); margin-bottom:18px}
+  .panel-hd{
+    font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.13em;
+    text-transform:uppercase; color:var(--ink-faint); margin-bottom:12px;
+    padding-bottom:8px; border-bottom:1px solid var(--rule-fine);
+  }
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+
+  /* evidence slot */
+  .ev{
+    font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--brass);
+    border:1px dashed var(--brass); border-radius:2px; padding:1px 7px; white-space:nowrap;
+  }
+  .evline{margin-top:14px; padding-top:12px; border-top:1px dashed var(--rule); font-size:13px; color:var(--ink-faint)}
+
+  /* tables */
+  table{width:100%; border-collapse:collapse; font-size:14px; margin-bottom:16px}
+  th{
+    text-align:left; font-family:"IBM Plex Mono",monospace; font-size:10.5px;
+    letter-spacing:.11em; text-transform:uppercase; color:var(--ink-faint);
+    font-weight:400; padding:0 14px 8px 0; border-bottom:1px solid var(--ink); vertical-align:bottom;
+  }
+  td{padding:12px 14px 12px 0; border-bottom:1px solid var(--rule-fine); vertical-align:top; line-height:1.5}
+  tr:last-child td{border-bottom:none}
+  td.who{font-weight:600; width:20%}
+  .tag{
+    display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:10px;
+    letter-spacing:.08em; text-transform:uppercase; padding:2px 7px; border-radius:2px; white-space:nowrap;
+  }
+  .tag.seen{background:rgba(20,64,44,.1); color:var(--brg)}
+  .tag.unseen{background:rgba(126,43,36,.09); color:var(--oxblood)}
+
+  /* client system diagram — signature element */
+  .rings{
+    background:var(--panel); padding:26px; box-shadow:var(--shadow);
+    display:grid; grid-template-columns:minmax(0,340px) 1fr; gap:34px; align-items:center; margin-bottom:18px;
+  }
+  .rings svg{width:100%; height:auto; display:block}
+  .legend{font-size:13.5px}
+  .legend div{display:flex; gap:10px; align-items:flex-start; margin-bottom:12px}
+  .swatch{width:26px; height:0; border-top-width:2px; margin-top:.68em; flex:none}
+  .sw-solid{border-top-style:solid; border-top-color:var(--brg)}
+  .sw-dash{border-top-style:dashed; border-top-color:var(--oxblood)}
+
+  /* split verdict box */
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:0; box-shadow:var(--shadow); margin-bottom:20px}
+  .split > div{background:var(--panel); padding:22px 26px}
+  .split > div:first-child{border-right:1px solid var(--rule-fine)}
+  .split .q{font-family:"Instrument Serif",Georgia,serif; font-size:20px; line-height:1.25; margin-bottom:8px}
+  .ans{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:10px}
+  .ans.no{color:var(--oxblood)}
+  .ans.yes{color:var(--brg)}
+  .split p{font-size:14px; margin-bottom:0}
+
+  /* advice list */
+  .advice{counter-reset:adv; list-style:none; padding:0; margin:0; max-width:none}
+  .advice li{
+    counter-increment:adv; background:var(--panel); padding:20px 26px 20px 62px;
+    position:relative; box-shadow:var(--shadow); margin-bottom:10px;
+  }
+  .advice li::before{
+    content:counter(adv,decimal-leading-zero);
+    position:absolute; left:26px; top:20px;
+    font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--brass); letter-spacing:.06em;
+  }
+  .advice .lede{font-weight:600; display:block; margin-bottom:3px}
+  .advice p{font-size:14px; margin:0; color:var(--ink-soft)}
+
+  .caution{
+    border-left:2px solid var(--oxblood); padding:4px 0 4px 18px; margin:22px 0 0;
+    color:var(--ink-soft); font-size:14px; max-width:74ch;
+  }
+  footer{border-top:1px solid var(--rule); margin-top:40px; padding-top:18px; font-size:12.5px; color:var(--ink-faint)}
+  footer a{color:var(--ink-soft)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--brg); outline-offset:3px}
+
+  @media (max-width:940px){
+    .cols{grid-template-columns:1fr; gap:0}
+    nav.rail{position:static; margin-bottom:34px}
+    .specgrid{grid-template-columns:repeat(2,1fr)}
+    .spec{border-right:none; border-bottom:1px solid var(--rule-fine)}
+    .two,.split,.rings{grid-template-columns:1fr}
+    .split > div:first-child{border-right:none; border-bottom:1px solid var(--rule-fine)}
+    .wrap{padding:0 18px 60px}
+  }
+  @media print{
+    body{background:#fff}
+    nav.rail{display:none}
+    .cols{grid-template-columns:1fr}
+    section.seg{break-inside:avoid}
+    .verdict{background:#fff; color:var(--ink); border:1.5px solid var(--ink)}
+    .verdict .eyebrow{color:var(--ink-faint)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="plate">
+  <div class="eyebrow">Group case dashboard · Day 1, Sessions 3 &amp; 4 · The client–consultant relationship</div>
+  <h1>The advice was sound. The <em>relationship</em> was not.</h1>
+  <p class="standfirst">Sir John Harvey-Jones at the Morgan Motor Company, BBC <em>Troubleshooter</em>, 1990 — a case where a competent diagnosis produced almost no implementation, and where the business improved anyway for reasons that had nothing to do with the advice.</p>
+  <dl class="specgrid">
+    <div class="spec"><dt>Client</dt><dd>Morgan Motor Company, Malvern</dd></div>
+    <div class="spec"><dt>Consultant</dt><dd>Sir John Harvey-Jones, former chairman, ICI</dd></div>
+    <div class="spec"><dt>Broadcast</dt><dd>BBC, first series, 1990</dd></div>
+    <div class="spec"><dt>Engagement basis</dt><dd>No fee · no contract · no agreed scope</dd></div>
+    <div class="spec"><dt>Follow-up</dt><dd>“Change or Die”, March 2000</dd></div>
+  </dl>
+</header>
+
+<div class="cols">
+
+<nav class="rail" aria-label="Segments">
+  <ol>
+    <li><a href="#s1">Case summary</a></li>
+    <li><a href="#s2">The relationship at entry</a></li>
+    <li><a href="#s3">Diagnosis &amp; implementation</a></li>
+    <li><a href="#s4">Successes &amp; failures</a></li>
+    <li><a href="#s5">Characterising the relationship</a></li>
+    <li><a href="#s6">Advice to enhance it</a></li>
+  </ol>
+  <p class="rail-note">Dashed brass boxes are evidence slots — drop in the timestamp and the scene as you watch, so every claim is anchored.</p>
+</nav>
+
+<main>
+
+<div class="verdict">
+  <div class="eyebrow">Our argument in one line</div>
+  <p>Harvey-Jones diagnosed with the people who hosted him, recommended at the people who owned the problem, and never met the people whose views would have falsified his analysis.</p>
+</div>
+
+<!-- 01 -->
+<section class="seg" id="s1">
+  <div class="seghead"><span class="segnum">01</span><h2>Case summary</h2></div>
+
+  <p>Morgan builds hand-made sports cars in Malvern using craft methods and an ash-framed body — a production process largely unchanged for decades. In 1990 the firm carried an order book stretching roughly <strong>ten years</strong>, while output ran at about <strong>nine cars a week</strong>. Customers were, in effect, queuing for a decade to buy a car the company was deliberately not making faster and not pricing higher.</p>
+
+  <p>Harvey-Jones arrives with only published accounts, management plans and press coverage — no prior brief from the company. He tours the factory, talks to the workforce and management, and reaches a blunt commercial verdict: Morgan is <strong>underpriced</strong>, its backlog is <strong>unmonetised demand</strong>, its production methods are inefficient, and its management information is weak. He recommends raising prices, lifting output, and professionalising operations.</p>
+
+  <p>The room splits along generational lines. The older management, led by chairman <strong>Peter Morgan</strong>, resist — they argue that craft methods <em>are</em> the product, and that the waiting list preserves exclusivity and buffers the firm through recessions. <strong>Charles Morgan</strong>, the younger, business-educated son, is already pushing internally for higher output and is broadly sympathetic to the analysis. The episode ends without agreement.</p>
+
+  <div class="panel">
+    <div class="panel-hd">What happened next — the part that complicates every easy verdict</div>
+    <p>Morgan publicly rejected the advice at the time. The company then <strong>prospered</strong> — helped substantially by the publicity the programme itself generated. Over the following decade, however, the firm quietly adopted a good deal of what Harvey-Jones had recommended, and the 2000 follow-up (“Change or Die”) found real, if partial, modernisation. Harvey-Jones said he was pleased to have been proven wrong.</p>
+  </div>
+
+  <p class="caution">Summary compiled from public accounts of the episode. Confirm the specifics against the recording and fill the evidence slots below with your own timestamps before class — the figures above (ten-year book, nine cars a week) are the ones to verify first.</p>
+</section>
+
+<!-- 02 -->
+<section class="seg" id="s2">
+  <div class="seghead"><span class="segnum">02</span><h2>How the relationship was defined at entry</h2></div>
+
+  <p>This is not a normal engagement, and that single fact drives everything downstream. <strong>The BBC initiated it, not the client.</strong> Morgan applied to be on a television programme; nobody in the firm arrived with a request for help. There is no fee, no contract, no scope, no agreed definition of success.</p>
+
+  <p>Read against Newton's three dimensions of engagement — <em>what is the problem, how can I best help, what are the boundaries of my help</em> — none is negotiated. The problem is defined unilaterally by the consultant after arrival. And because no budget is at risk, the discipline that normally binds a primary client to a project is entirely absent: rejecting the advice costs Morgan nothing.</p>
+
+  <h3>Consulting style adopted</h3>
+  <ul>
+    <li><strong>Entry — Doctor–Patient.</strong> He is brought in to examine an apparently ailing business, form a diagnosis and prescribe a cure. Classic Schein doctor mode: the client is uncertain, the consultant inspects and pronounces.</li>
+    <li><strong>Under resistance — hardens toward Expert / Messiah.</strong> As the family push back, he does not shift register. He restates the verdict with more force. Against Carucci &amp; Tetenbaum's markers: assertive language, dominates the exchange, claims to hold the answer, treats disagreement as failure to understand rather than as data.</li>
+    <li><strong>Never Process Consultation.</strong> At no point does he work to have Morgan diagnose itself, or build the firm's capacity to do so after he leaves.</li>
+  </ul>
+
+  <p><strong>Does the style change over time?</strong> Our reading: it stiffens rather than softens. That is the interesting finding — resistance normally signals a consultant to renegotiate mode, and here it produced escalation instead.</p>
+
+  <div class="panel">
+    <div class="panel-hd">Tilles, 1961 — the frame to quote in discussion</div>
+    <p>Tilles distinguishes clients who treat consulting as <em>buying the right answer</em> from those who treat it as <em>a process to be managed</em>. Morgan is a case where <strong>neither party</strong> managed a process: the consultant sold an answer, and the client declined to buy it. There was no third option on the table.</p>
+    <p class="evline">Evidence — entry scene &amp; first factory walk: <span class="ev">00:00</span> <span class="ev">00:00</span></p>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="seg" id="s3">
+  <div class="seghead"><span class="segnum">03</span><h2>How diagnosis and implementation were undertaken</h2></div>
+
+  <p>The method of diagnosis is really a story about <strong>who he talked to, who he talked past, and who was never in the room</strong>. Mapping the client system explains both what he saw and why nothing moved.</p>
+
+  <h3>The client system at Morgan</h3>
+  <table>
+    <thead><tr><th>Role</th><th>Who, at Morgan</th><th>Consulted?</th><th>Consequence</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="who">Contact client</td>
+        <td>Effectively nobody. The BBC initiated; Morgan applied to appear.</td>
+        <td><span class="tag unseen">Absent</span></td>
+        <td>No articulated problem to diagnose against. The consultant supplies the problem himself.</td>
+      </tr>
+      <tr>
+        <td class="who">Primary client</td>
+        <td>Peter Morgan — owns the problem, controls the decision, pays nothing.</td>
+        <td><span class="tag seen">Yes</span></td>
+        <td>Recommendations are aimed here, but he never accepts the problem definition.</td>
+      </tr>
+      <tr>
+        <td class="who">Intermediate clients</td>
+        <td>Charles Morgan and senior staff who host the visit, walk the floor, answer questions.</td>
+        <td><span class="tag seen">Yes — heavily</span></td>
+        <td>Nearly all data comes from here. He gravitates to the one whose analysis already matches his own.</td>
+      </tr>
+      <tr>
+        <td class="who">Unwitting clients</td>
+        <td>The shop-floor workforce — pay, pace and craft identity all at stake.</td>
+        <td><span class="tag unseen">Observed, not engaged</span></td>
+        <td>No constituency exists for the change that would have to be done by them.</td>
+      </tr>
+      <tr>
+        <td class="who">Indirect clients</td>
+        <td>Dealers, the ten-year waiting list of customers, enthusiast owners.</td>
+        <td><span class="tag unseen">No</span></td>
+        <td>The group whose views would have falsified the diagnosis. Entirely outside his field of view.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="rings">
+    <svg viewBox="0 0 320 320" role="img" aria-label="Concentric diagram of the Morgan client system. Primary, intermediate and contact clients sit inside the consultant's reach, shown as solid rings. Unwitting and indirect clients sit outside it, shown as dashed rings.">
+      <circle cx="160" cy="160" r="150" fill="none" stroke="#7E2B24" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <circle cx="160" cy="160" r="112" fill="none" stroke="#7E2B24" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <circle cx="160" cy="160" r="74" fill="none" stroke="#14402C" stroke-width="2"/>
+      <circle cx="160" cy="160" r="34" fill="#14402C"/>
+      <text x="160" y="156" text-anchor="middle" fill="#FCFBF7" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="0.5">PRIMARY</text>
+      <text x="160" y="168" text-anchor="middle" fill="#FCFBF7" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="0.5">CLIENT</text>
+      <text x="160" y="112" text-anchor="middle" fill="#14402C" font-family="IBM Plex Mono,monospace" font-size="9.5" letter-spacing="0.8">INTERMEDIATE</text>
+      <text x="160" y="65" text-anchor="middle" fill="#7E2B24" font-family="IBM Plex Mono,monospace" font-size="9.5" letter-spacing="0.8">UNWITTING</text>
+      <text x="160" y="26" text-anchor="middle" fill="#7E2B24" font-family="IBM Plex Mono,monospace" font-size="9.5" letter-spacing="0.8">INDIRECT</text>
+      <line x1="160" y1="284" x2="160" y2="196" stroke="#A8813F" stroke-width="1"/>
+      <text x="160" y="302" text-anchor="middle" fill="#4C544A" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="0.6">CONSULTANT'S REACH</text>
+    </svg>
+    <div class="legend">
+      <div><span class="swatch sw-solid"></span><span><strong>Solid — inside the engagement.</strong> Consulted, observed, argued with. All of the evidence base sits here.</span></div>
+      <div><span class="swatch sw-dash"></span><span><strong>Dashed — outside it.</strong> Affected by the recommendations, never party to them. Includes the customers whose willingness to wait a decade <em>is</em> the strategic fact in question.</span></div>
+      <div><span class="swatch sw-solid" style="border-top-color:#A8813F"></span><span><strong>The reach line stops at the intermediate ring.</strong> An operational diagnosis was applied to what was really a business-model question, because the constituency holding the business-model evidence was never asked.</span></div>
+    </div>
+  </div>
+
+  <h3>How the diagnosis was done</h3>
+  <ul>
+    <li><strong>Method:</strong> factory walk, conversations with management and workers, published accounts. Fast, largely operational and financial — thin diagnostic access by professional standards.</li>
+    <li><strong>Findings:</strong> underpricing; an order book treated as unmonetised demand rather than as deliberate scarcity; nine cars a week; weak management information; craft methods read as inefficiency.</li>
+    <li><strong>The blind spot:</strong> if the waiting list is what customers are actually buying — exclusivity, heritage, the guarantee that the car stays rare — then the backlog is <em>the product</em>, not a defect. That premise was never tested, because the people who could have tested it were indirect clients.</li>
+    <li><strong>Confirmation risk:</strong> the data comes overwhelmingly from intermediate clients, and among them he leans toward Charles, whose diagnosis already matched his own.</li>
+  </ul>
+
+  <div class="panel">
+    <div class="panel-hd">Schein — data gathering is itself an intervention</div>
+    <p>Walking the floor and questioning workers about output signals to the <strong>unwitting clients</strong> that their working practices are under scrutiny. Resistance is being manufactured before a single recommendation is made.</p>
+  </div>
+
+  <h3>How implementation was undertaken</h3>
+  <p>It essentially wasn't. He presents, the family push back, he leaves. Four failures, each traceable to a specific part of the client system:</p>
+  <ul>
+    <li>The <strong>primary client</strong> never accepted the problem definition — so there was nothing to own and nothing to fund.</li>
+    <li>The <strong>unwitting clients</strong>, who would have had to build the tenth car, were never brought in — so no constituency existed for the change.</li>
+    <li>The one <strong>intermediate client</strong> who <em>was</em> persuaded had neither the authority nor a mandate from the engagement to carry it — the single point of internal traction was left unsupported.</li>
+    <li>There was <strong>no contracting, no mobilisation plan, no stage gates, no review or closure step</strong>. Nothing existed to convert agreement into action even if agreement had been reached.</li>
+  </ul>
+  <p class="evline">Evidence — diagnosis scenes, pricing/backlog confrontation, closing recommendation: <span class="ev">00:00</span> <span class="ev">00:00</span> <span class="ev">00:00</span></p>
+</section>
+
+<!-- 04 -->
+<section class="seg" id="s4">
+  <div class="seghead"><span class="segnum">04</span><h2>Successes, failures, and what accounts for them</h2></div>
+
+  <p>The exercise asks whether the intervention worked. At Morgan that question has two different answers, and separating them is the strongest analytical move available to us.</p>
+
+  <div class="split">
+    <div>
+      <div class="q">Was the advice implemented?</div>
+      <div class="ans no">Largely not — at the time</div>
+      <p>Morgan publicly rejected the recommendations, arguing that traditional methods were part of the product's appeal and that the waiting list preserved exclusivity and cushioned the firm through downturns.</p>
+    </div>
+    <div>
+      <div class="q">Did the business improve?</div>
+      <div class="ans yes">Yes — but not because of the advice</div>
+      <p>Sales rose and the company prospered, driven substantially by the publicity the broadcast itself generated. That is an effect of the intervention <em>as television</em>, not of the advice <em>as consulting</em>.</p>
+    </div>
+  </div>
+
+  <h3>The complication that makes the case worth arguing</h3>
+  <p>Over the following decade Morgan adopted a good deal of what Harvey-Jones recommended, and by the 2000 revisit the firm had modernised — partially, and while protecting its craft identity. So the diagnosis was <strong>not simply wrong</strong>. What failed was the timing, the framing, and the ownership.</p>
+
+  <div class="two">
+    <div class="panel">
+      <div class="panel-hd">What accounted for the failure</div>
+      <ul>
+        <li><strong>No contracting.</strong> Without an agreed problem, recommendations are opinions.</li>
+        <li><strong>Wrong mode for the situation.</strong> Doctor mode requires the patient to accept the diagnosis; nothing was done to earn that acceptance.</li>
+        <li><strong>Identity threat, not just operational challenge.</strong> The advice attacked how the family understood their own product, not merely how they ran the factory.</li>
+        <li><strong>Untested strategic premise.</strong> Scarcity was treated as a symptom when it may have been the strategy.</li>
+        <li><strong>No implementation architecture.</strong> No stage gates, no mobilisation, no follow-up.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <div class="panel-hd">What nevertheless worked</div>
+      <ul>
+        <li><strong>The commercial logic was sound</strong> and was eventually acted upon.</li>
+        <li><strong>An internal advocate was surfaced.</strong> Charles Morgan's position was strengthened by having an external authority state the case aloud.</li>
+        <li><strong>The argument was legitimised.</strong> An outsider made an internal debate speakable — consultant-as-legitimiser, in Bouwmeester &amp; van Werven's terms.</li>
+        <li><strong>Delayed adoption is still adoption.</strong> The decade-long lag suggests the constraint was readiness and authority, not content.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="seg" id="s5">
+  <div class="seghead"><span class="segnum">05</span><h2>Characterising the relationship — and what accounted for it</h2></div>
+
+  <p>Our characterisation: <strong>expert-led, low-trust, low-ownership, and politely adversarial.</strong> Cordial in tone throughout, and unproductive in substance. Two experts arguing about whose model of the business was correct, with no mechanism for resolving it.</p>
+
+  <h3>Three things that produced it</h3>
+  <ul>
+    <li><strong>No contracting, so no shared problem.</strong> With no agreed definition of what was wrong, every recommendation arrived as an assertion rather than as the output of joint work. Disagreement had nowhere to go.</li>
+    <li><strong>Status asymmetry.</strong> A former chairman of ICI advising a small family firm invites either deference or defiance — but not collaboration. Morgan chose defiance, which was the more self-respecting of the two options available.</li>
+    <li><strong>Identity threat.</strong> The recommendations did not merely propose operational change; they implied the family had misunderstood their own product. Resistance was therefore about self-definition, not stubbornness — which is why more forceful argument made it worse rather than better.</li>
+  </ul>
+
+  <div class="panel">
+    <div class="panel-hd">Against Carucci &amp; Tetenbaum's destructive roles</div>
+    <p><strong>Messiah — partially present.</strong> He claims to hold the answer, dominates the exchange, and is evangelical about the analysis. What is <em>absent</em> is the client half of the pattern: Morgan never gave him carte blanche, never deferred. So the Messiah role is attempted but not completed — the client refused to perpetuate it.</p>
+    <p><strong>Dependency builder — no.</strong> The engagement is short and he does not seek to make himself indispensable. If anything the opposite: he leaves too cleanly, with no follow-through at all.</p>
+    <p><strong>Colluder — no.</strong> He is notably unwilling to tell the client what they want to hear. This is the case's genuine credit to him.</p>
+    <p><strong>Missionary vs mercenary:</strong> closer to missionary — motivated by effecting change — with the broadcast context adding a performance incentive neither party can fully set aside.</p>
+  </div>
+
+  <p class="caution"><strong>State this limitation openly in class.</strong> Behaviour on camera is partly performance, for both sides, and the programme is edited for narrative. Naming this once shows methodological awareness and pre-empts the obvious challenge from the room.</p>
+</section>
+
+<!-- 06 -->
+<section class="seg" id="s6">
+  <div class="seghead"><span class="segnum">06</span><h2>Advice to enhance the client–consultant relationship</h2></div>
+
+  <p>Framework-anchored, in the order it would actually have to happen:</p>
+
+  <ol class="advice">
+    <li>
+      <span class="lede">Contract before diagnosing.</span>
+      <p>Agree who the primary client is, what problem is being solved, what “better” would look like, and what the boundaries of the help are. At Morgan none of the three Newton dimensions was ever settled — so there was no shared standard against which any recommendation could be judged.</p>
+    </li>
+    <li>
+      <span class="lede">Map the whole client system, then gather data across it.</span>
+      <p>Reach past the intermediate clients who host you. Talk to the dealers and the customers on the waiting list before concluding the backlog is a defect, and involve the workforce before recommending changes only they can deliver.</p>
+    </li>
+    <li>
+      <span class="lede">Test the strategic premise before optimising the operations.</span>
+      <p>Ask whether scarcity <em>is</em> the business model. An operational diagnosis applied to a business-model question will be technically correct and strategically wrong — which is close to what happened here.</p>
+    </li>
+    <li>
+      <span class="lede">Shift toward process consultation, especially under resistance.</span>
+      <p>Draw out the family's own reasoning and let them reach the conclusion. Resistance is diagnostic information, not an obstacle to be out-argued. The goal is a firm that can diagnose itself after you leave — which is precisely what Morgan eventually had to do alone.</p>
+    </li>
+    <li>
+      <span class="lede">Work through the internal change agent, not around him.</span>
+      <p>Charles Morgan was the point of traction. Building a mandate for him — rather than delivering the verdict over his head to his father — was the available route to implementation, and it is broadly the route the firm took a decade later without help.</p>
+    </li>
+    <li>
+      <span class="lede">Build in closure: review, follow-up, and stage gates.</span>
+      <p>The absence of any review or closure step is what let the recommendations evaporate. Agreed success measures and points at which the client can stop also reduce the information asymmetry that makes consulting value hard to verify either before or after the fact.</p>
+    </li>
+  </ol>
+</section>
+
+<footer>
+  <p>Prepared for the group discussion, Day 1 Sessions 3 &amp; 4. Frameworks: Schein (modes of consultation; the client system; data gathering as intervention); Newton (dimensions of engagement); Carucci &amp; Tetenbaum (Messiah / dependency builder / colluder; missionary–mercenary); Tilles (buying an answer vs managing a process); Bouwmeester &amp; van Werven (consultants as legitimisers). Episode: BBC <em>Troubleshooter</em>, series 1, 1990 — <a href="https://www.youtube.com/watch?v=PtDA714SdgQ">youtube.com/watch?v=PtDA714SdgQ</a>. Follow-up: “Change or Die”, 2000.</p>
+</footer>
+
+</main>
+</div>
+</div>
+</body>
+</html>
